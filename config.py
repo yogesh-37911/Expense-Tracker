@@ -20,5 +20,11 @@ class Config:
     DEBUG = os.getenv("FLASK_DEBUG", "0").lower() in {"1", "true", "yes"}
     SQLALCHEMY_DATABASE_URI = _database_url
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    # Serverless instances can retain a pooled connection after Neon has
+    # closed its idle SSL session. Validate before reuse and recycle regularly.
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+    }
     WTF_CSRF_TIME_LIMIT = None
 

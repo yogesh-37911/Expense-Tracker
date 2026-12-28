@@ -39,6 +39,10 @@ Open `http://127.0.0.1:5000`. Keep `.env` out of source control.
 
 ## Deployment & Hosting Notes
 
+### Vercel
+
+This repository includes a Flask entry point (`main.py`) and Vercel function settings. Link the GitHub repository to Vercel with the project root set to the repository root. Set `SECRET_KEY` and a persistent Postgres `DATABASE_URL` in Vercel's Production environment before deploying. SQLite is intended for local development and is not durable on serverless function filesystems.
+
 ### Why not Netlify?
 Netlify is built for static sites and serverless functions, so it **cannot** natively run a persistent Python Flask WSGI server (`gunicorn run:app`) or persist a local SQLite database (`instance/pennywise.db`).
 

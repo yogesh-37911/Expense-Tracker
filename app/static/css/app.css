@@ -590,7 +590,7 @@ body {
 
 .category-list > div {
   display: grid;
-  grid-template-columns: 9px 1fr auto;
+  grid-template-columns: 25px 1fr auto;
   align-items: center;
   gap: 8px;
   font-size: 12px;
@@ -607,6 +607,29 @@ body {
   height: 8px;
   border-radius: 50%;
   background: #398866;
+}
+
+.category-icon {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #e5ede7;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #f5faf6, #edf4ef);
+  box-shadow: 0 2px 5px rgba(39, 74, 54, 0.07);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.category-icon-small {
+  width: 25px;
+  height: 25px;
+  flex-basis: 25px;
+  border-radius: 7px;
+  font-size: 14px;
+  box-shadow: none;
 }
 
 .bullet-2 {
@@ -705,11 +728,21 @@ body {
 }
 
 .category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   background: #f3f6f3;
   color: #536157;
   border-radius: 5px;
   padding: 4px 8px;
   font-size: 11.5px;
+}
+
+.category-chip-icon {
+  display: inline-grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
 }
 
 .transaction-table .amount {
@@ -1003,7 +1036,8 @@ body {
   display: grid;
   place-items: center;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 17px;
+  line-height: 1;
 }
 
 .budget-title > div {
@@ -1117,10 +1151,10 @@ body {
 }
 
 .category-row {
-  min-height: 44px;
+  min-height: 50px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
   border-top: 1px solid #f0f3f0;
   font-size: 13.5px;
   color: #48564d;
@@ -1128,6 +1162,12 @@ body {
 
 .category-row > b {
   font-weight: 500;
+}
+
+.report-category-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .default-tag {

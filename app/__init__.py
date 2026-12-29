@@ -48,6 +48,7 @@ def create_app(config_class=Config):
         from datetime import datetime
         from flask_login import current_user
         from app.models import Notification
+        import re
 
         unread = []
         if current_user.is_authenticated:
@@ -61,6 +62,54 @@ def create_app(config_class=Config):
 
         def currency_symbol(code):
             return symbols.get(code, code)
+
+        def category_icon(category_or_name, category_type=None):
+            """Return a friendly, presentation-only emoji for a category."""
+            name = getattr(category_or_name, "name", category_or_name)
+            kind = category_type or getattr(category_or_name, "category_type", "expense")
+            label = re.sub(r"\s+", " ", str(name or "").strip().lower())
+            exact = {
+                "bills & utilities": "🧾",
+                "education": "📚",
+                "entertainment": "🎬",
+                "food & dining": "🍓",
+                "healthcare": "🩺",
+                "housing": "🏠",
+                "other": "🪙" if kind == "income" else "✨",
+                "personal care": "🧴",
+                "shopping": "🛍️",
+                "transportation": "🚗",
+                "travel": "✈️",
+                "salary": "💵",
+                "freelancing": "💻",
+                "business": "🏪",
+                "investments": "📈",
+                "allowance": "🪙",
+            }
+            if label in exact:
+                return exact[label]
+            for words, icon in (
+                (("bill", "utility", "electric", "water", "internet", "phone"), "🧾"),
+                (("food", "dining", "grocery", "groceries", "restaurant", "snack"), "🍓"),
+                (("movie", "entertainment", "concert", "cinema"), "🎬"),
+                (("music", "audio", "podcast"), "🎧"),
+                (("education", "school", "study", "book", "course", "tuition"), "📚"),
+                (("health", "medical", "doctor", "medicine", "clinic"), "🩺"),
+                (("home", "house", "housing", "rent", "hostel"), "🏠"),
+                (("personal", "care", "beauty", "grooming", "salon"), "🧴"),
+                (("shop", "shopping", "retail"), "🛍️"),
+                (("transport", "commute", "car", "fuel", "bus", "metro"), "🚗"),
+                (("travel", "trip", "flight", "holiday"), "✈️"),
+                (("salary", "payroll", "wage"), "💵"),
+                (("freelance", "contract", "side gig"), "💻"),
+                (("business", "sales", "trade"), "🏪"),
+                (("invest", "dividend", "interest"), "📈"),
+                (("allowance", "pocket money", "gift"), "🪙"),
+                (("pet", "animal", "vet"), "🐾"),
+            ):
+                if any(word in label for word in words):
+                    return icon
+            return "🌱" if kind == "income" else "✨"
 
         def money(value, decimals=2, currency=None):
             value = float(value or 0)
@@ -81,7 +130,13 @@ def create_app(config_class=Config):
                 whole = f"{int(whole):,}"
             return f"{sign}{whole}.{fraction}" if decimals else f"{sign}{whole}"
 
-        return {"nav_notifications": unread, "now": datetime.now, "currency_symbol": currency_symbol, "money": money}
+        return {
+            "nav_notifications": unread,
+            "now": datetime.now,
+            "currency_symbol": currency_symbol,
+            "category_icon": category_icon,
+            "money": money,
+        }
 
     with app.app_context():
         from app import models  # noqa: F401
